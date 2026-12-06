@@ -659,8 +659,8 @@ table.kv.wrap td:first-child { white-space: normal; width: 34%; min-width: 9em; 
 .ovc-seg:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.75); outline-offset: 2px; }
 .ovc-tip { position: absolute; top: calc(100% - 3px); z-index: 5; display: flex; align-items: center; gap: 9px; max-width: 100%; padding: 5px 13px 5px 5px; border-radius: 999px; background: rgba(12, 10, 20, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font: 650 var(--fs-sm)/1.2 var(--sans); white-space: nowrap; pointer-events: none; opacity: 0; translate: 0 -4px; transition: opacity 0.18s, translate 0.18s; }   
 .ovc-tip.in { opacity: 1; translate: 0 0; }
-.ovc-tip img { flex: none; width: 46px; height: 28px; border-radius: 7px; object-fit: cover; background: #f4f2f8; }
-@media (max-width: 700px) { .ovc-nav { gap: 4px; padding: 9px 0; } .ovc-tip { font-size: var(--fs-xs); } .ovc-tip img { width: 38px; height: 23px; } }
+.ovc-tip img { flex: none; width: 64px; height: 36px; border-radius: 7px; object-fit: cover; background: #f4f2f8; }   
+@media (max-width: 700px) { .ovc-nav { gap: 4px; padding: 9px 0; } .ovc-tip { font-size: var(--fs-xs); } .ovc-tip img { width: 52px; height: 29px; } }
 
 
 .ov-cover-cap { position: absolute; z-index: 3; top: 3.4%; left: 2.6%; margin: 0; display: flex; align-items: center; gap: 8px; max-width: 92%; padding: 8px 16px 8px 13px; border-radius: 999px;
@@ -1080,6 +1080,7 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .cb-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
 .cb-tags span { font-size: var(--fs-xs); line-height: 1.2; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--card-solid); white-space: nowrap; }
 .cb-tags span.on { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); font-weight: 700; }
+@media (max-width: 600px) { .cb-tags span { max-width: 100%; white-space: normal; text-align: center; } }   
 .cb-items { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 6px; }
 .cb-grid:not(.row) .cb-items { grid-template-columns: repeat(var(--k, 2), minmax(0, 1fr)); }   
 .cb-it { position: relative; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: var(--band); outline: 2px solid transparent; outline-offset: -2px; transition: opacity 0.25s, outline-color 0.25s, filter 0.25s; }
@@ -2038,6 +2039,22 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .ex-time { padding-top: 0; }
 @media (max-width: 620px) { .ex-bar { gap: 9px; } .ex-time { min-width: 0; font-size: var(--fs-xs); } }
 
+
+.phys-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.ex-label.phys-lab { display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow: visible; }   
+.phys-tg { flex: none; display: inline-flex; align-items: center; gap: 5px; margin: -3px 0; padding: 1px 8px 1px 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card-solid); color: var(--muted); font: 600 var(--fs-2xs)/1.35 var(--sans); letter-spacing: 0.02em; text-transform: none; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.phys-tg.on { color: var(--ink-2); border-color: color-mix(in srgb, var(--t-phys) 45%, var(--line-2)); }
+.phys-tg:hover { border-color: var(--t-phys); color: var(--ink); }
+.phys-tg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.phys-tg i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; }
+.phys-tg.on i { background: var(--t-phys); border-color: var(--t-phys); }
+.phys-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; margin: 12px 0 0; font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
+.phys-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.phys-key .pk-pt { width: 7px; height: 7px; border-radius: 50%; background: rgb(167, 139, 250); box-shadow: 9px 0 0 rgb(94, 234, 212), 18px 0 0 rgb(244, 114, 182); margin-right: 18px; }
+.phys-key .pk-ar { position: relative; width: 22px; height: 2px; border-radius: 1px; background: var(--t-phys); }
+.phys-key .pk-ar::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--t-phys); border-right: 0; }
+.phys-key .pk-note { font-style: italic; text-align: center; }
+
 </style>
 </head>
 <body>
@@ -2819,9 +2836,9 @@ const COMBO_GALLERY = [
         say: 'Knock the handset off its cradle so it turns a full circle before it falls: counterclockwise, then clockwise, then spinning about its length.',
         in: { ref: 'pic', label: 'Input', img: ['p_phone_pic'] },
         res: [
-          { ref: 'res', v: 'p_phone_ccw', tags: ['*Physics · 360° counterclockwise'] },
-          { ref: 'res2', v: 'p_phone_cw', tags: ['*Physics · 360° clockwise'] },
-          { ref: 'res3', v: 'p_phone_spin', tags: ['*Physics · 360° spin'] },
+          { ref: 'res', v: 'p_phone_ccw', overlay: true, tags: ['*Physics · 360° counterclockwise'] },
+          { ref: 'res2', v: 'p_phone_cw', overlay: true, tags: ['*Physics · 360° clockwise'] },
+          { ref: 'res3', v: 'p_phone_spin', overlay: true, tags: ['*Physics · 360° spin'] },
         ] },
       { id: 'teapot', name: 'Teapot pour', kind: '4 results', thumb: 'p_teapot_pour',
         say: 'Turn the teapot 90° to pour into the glass below, then the other way. Then turn it 160° each way without letting the water out.',
@@ -2836,15 +2853,15 @@ const COMBO_GALLERY = [
         say: 'Let a strong gust snap the flower’s stem. Then try a gentle breeze that only sways it.',
         in: { ref: 'pic', label: 'Input', img: ['p_flower_pic'] },
         res: [
-          { ref: 'res', v: 'p_flower_fracture', tags: ['*Physics · the stem fractures'] },
-          { ref: 'res2', v: 'p_flower_swing', tags: ['*Physics · slight swing'] },
+          { ref: 'res', v: 'p_flower_fracture', overlay: true, tags: ['*Physics · the stem fractures'] },
+          { ref: 'res2', v: 'p_flower_swing', overlay: true, tags: ['*Physics · slight swing'] },
         ] },
       { id: 'balls', name: 'Balls hit toy cars', kind: '2 results', thumb: 'p_balls_heavy', stack: true, pairs: true,
         say: 'Roll the two balls into the toy cars: first heavy balls that push the cars away, then light ones that bounce off.',
         in: { label: 'Inputs', items: [{ ref: 'pic1', img: 'p_balls_pic_heavy', cap: 'Heavy balls' }, { ref: 'pic2', img: 'p_balls_pic_light', cap: 'Light balls' }] },
         res: [
-          { ref: 'res', v: 'p_balls_heavy', tags: ['*Physics · heavy balls'] },
-          { ref: 'res2', v: 'p_balls_lslow', tags: ['*Physics · light balls'] },
+          { ref: 'res', v: 'p_balls_heavy', overlay: true, tags: ['*Physics · heavy balls'] },
+          { ref: 'res2', v: 'p_balls_lslow', overlay: true, tags: ['*Physics · light balls'] },
         ] },
     ] },
 ];
@@ -4265,6 +4282,100 @@ function initFlow(root) {
 }
 
 function initFlows() { Object.keys(FLOW).forEach(id => { const r = document.getElementById(id); if (r) initFlow(r); }); }
+
+
+const PHYS_COL = ['167, 139, 250', '94, 234, 212', '244, 114, 182', '251, 191, 36'];
+const PHYS_FORCE = '229, 72, 77';
+const PHYS_TRAIL = 10;
+
+function initPhysOverlays() {
+  const set = $('#combo-phys');
+  if (!set) return;
+  COMBO_GALLERY.find(t => t.id === 'phys').ex.forEach(e => {
+    const panel = $(`[data-panel="${e.id}"]`, set), res = e.res.filter(c => c.overlay);
+    if (!res.length) return;
+    res.forEach(c => physOverlay($(`.cb-cell[data-ref="${c.ref}"]`, panel), c.v));
+    const key = document.createElement('p');
+    key.className = 'phys-key';
+    key.innerHTML = '<span><i class="pk-pt"></i>handle points</span><span><i class="pk-ar"></i><span class="term" tabindex="0" data-tip="Derived from the simulated motion in the 4D scene, which stores no forces or masses: the acceleration of each moving part (the centroid of its handle points, 24 FPS), i.e. the net force per unit mass, drawn while the part is in the guidance.">net force on each part</span></span><span class="pk-note">derived from the simulated motion; length and opacity ∝ √magnitude, one scale for all results</span>';
+    panel.insertBefore(key, $('.cb-tl', panel));
+  });
+}
+
+
+function physData(clip) {
+  return new Promise((ok, bad) => {
+    const s = document.createElement('script');
+    s.src = `assets/phys/${clip}.js`;
+    s.onload = () => { s.remove(); ok(window.PHYS[clip]); };
+    s.onerror = () => { s.remove(); bad(new Error(`could not load ${s.src}`)); };
+    document.head.appendChild(s);
+  });
+}
+
+function physOverlay(cell, clip) {
+  const box = $('.ex-media', cell), v = $('video', box);
+  const cv = document.createElement('canvas'), g = cv.getContext('2d');
+  const btn = document.createElement('button');
+  cv.className = 'phys-cv'; cv.setAttribute('aria-hidden', 'true');
+  btn.type = 'button'; btn.className = 'phys-tg on'; btn.setAttribute('aria-pressed', 'true');
+  btn.innerHTML = '<i></i>Overlay'; btn.title = 'Show or hide the handle points and force arrows';
+  box.append(cv);
+  const lab = $('.ex-label', cell);
+  lab.classList.add('phys-lab'); lab.append(btn);
+  let D = null, on = true, f = 0, fit = null;
+  const size = () => {
+    const W = box.clientWidth, H = box.clientHeight, r = devicePixelRatio || 1;
+    cv.width = Math.round(W * r); cv.height = Math.round(H * r);
+    if (!D) return;
+    const [w, h] = D.size, k = (getComputedStyle(v).objectFit === 'cover' ? Math.max : Math.min)(W / w, H / h);
+    fit = W && H ? { r, k, x: (W - w * k) / 2, y: (H - h * k) / 2 } : null;
+    draw();
+  };
+  function draw() {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, cv.width, cv.height);
+    if (!D || !on || !fit) return;
+    const { r, k, x, y } = fit, px = 1 / k;
+    g.setTransform(r * k, 0, 0, r * k, r * x, r * y);
+    D.bodies.forEach((b, j) => {
+      const i = f - b.from, a = b.force[i];
+      if (!a) return;
+      const col = PHYS_COL[j % PHYS_COL.length];
+      g.lineCap = g.lineJoin = 'round';
+      for (let q = Math.max(1, i - PHYS_TRAIL); q <= i; q++) {
+        const p = b.force[q - 1], c = b.force[q];
+        g.strokeStyle = `rgba(${col}, ${0.55 * (1 - (i - q) / PHYS_TRAIL)})`; g.lineWidth = 1.5 * px;
+        g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(c[0], c[1]); g.stroke();
+      }
+      const pts = b.pts[i];
+      g.fillStyle = `rgba(${col}, 0.85)`; g.strokeStyle = 'rgba(20, 20, 30, 0.35)'; g.lineWidth = 0.5 * px;
+      for (let n = 0; n < pts.length; n += 2) { g.beginPath(); g.arc(pts[n], pts[n + 1], 1.3 * px, 0, 7); g.fill(); g.stroke(); }
+      if (a.length < 5) return;
+      const [x0, y0, x1, y1, s] = a, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, al = 0.5 + 0.5 * s / 100;
+      const hl = Math.min(9 * px, 0.45 * L + 3 * px), ux = dx / L, uy = dy / L, bx = x1 - ux * hl, by = y1 - uy * hl;
+      const head = () => { g.beginPath(); g.moveTo(x1 + ux * px, y1 + uy * px); g.lineTo(bx - uy * hl * 0.55, by + ux * hl * 0.55); g.lineTo(bx + uy * hl * 0.55, by - ux * hl * 0.55); g.closePath(); };
+      g.strokeStyle = `rgba(255, 255, 255, ${0.85 * al})`; g.lineWidth = 4.6 * px;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(bx, by); g.stroke(); head(); g.stroke();
+      g.strokeStyle = g.fillStyle = `rgba(${PHYS_FORCE}, ${al})`; g.lineWidth = 2.4 * px;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(bx, by); g.stroke(); head(); g.fill();
+    });
+  }
+  const show = t => { const n = D ? Math.min(D.frames - 1, Math.max(0, t)) : 0; if (n !== f) { f = n; draw(); } };
+  const onFrame = (now, m) => { show(Math.round(m.mediaTime * D.fps)); v.requestVideoFrameCallback(onFrame); };
+  const load = () => physData(clip).then(d => {
+    D = d; f = -1; size();
+    show(Math.floor(v.currentTime * D.fps + 1e-3));
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(onFrame);
+    else { const loop = () => { show(Math.floor(v.currentTime * D.fps + 1e-3)); requestAnimationFrame(loop); }; loop(); }
+    v.addEventListener('seeked', () => show(Math.floor(v.currentTime * D.fps + 1e-3)));
+  });
+  if (v.getAttribute('src')) load(); else v.addEventListener('loadstart', load, { once: true });
+  new ResizeObserver(size).observe(box);
+  btn.addEventListener('click', () => {
+    on = !on; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); draw();
+  });
+}
 
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -6027,25 +6138,24 @@ function initExplainerVideos() {
 
 
 const COVER = { hold: 1.5, ex: [
-  { cap: 'Bullet-time', len: 158 / 24, orbit: [0.45, 0.47, 0.23, 0.08, 1],
+  { cap: 'Bullet-time', res: 'c_bt_horse_both', len: 158 / 24, orbit: [0.45, 0.47, 0.23, 0.08, 1],
     refs: [['c_bt_horse_source', 'L', [[0.44, 0.6], [0.48, 0.33]], 'clip']] },
-  { cap: 'Multi-reference composition', len: 4.5,
+  { cap: 'Multi-reference composition', res: 'g_swap_result', len: 4.5,
     refs: [['cover_girl_front', 'L', [[0.23, 0.45]]],
             ['g_lobby_pic6', 'L', [[0.4, 0.5]]], ['g_lobby_pic5', 'L', [[0.07, 0.65]]],
       ['g_swap_pic1', 'R', [[0.62, 0.18]]], ['g_lobby_pic8', 'R', [[0.62, 0.52]]], ['g_lobby_pic7', 'R', [[0.52, 0.53]]]] },
-  { cap: 'First to third person', len: 124 / 24,
+  { cap: 'First to third person', res: 'g_citycar_result', len: 124 / 24,
     refs: [['g_citycar_source', 'L', [[0.5, 0.62], [0.62, 0.38]], 'clip']] },
-  { cap: 'Bullet-time', len: 5, orbit: [0.4, 0.6, 0.2, 0.07, 1],
-    refs: [['c_bt_breakdance_source', 'L', [[0.36, 0.45], [0.43, 0.78]], 'clip']] },
-  { cap: 'Motion transfer & recomposition', len: 4.5,
+  { cap: 'Third to first person', res: 'g_robot_result', len: 132 / 24,
+    refs: [['g_robot_source', 'L', [[0.79, 0.62], [0.7, 0.24]], 'clip']] },
+  { cap: 'Motion transfer & recomposition', res: 'g_trio_result', len: 4.5,
     refs: [['g_trio_motion', 'L', [[0.21, 0.45], [0.52, 0.5], [0.85, 0.62]], 'clip'], ['g_duet_pic2', 'L', [[0.21, 0.45]]],
       ['c_pandalong_pic2', 'R', [[0.52, 0.5]]], ['g_relay_pic4', 'R', [[0.85, 0.62]]], ['c_pandalong_pic1', 'R', [[0.66, 0.83]]]] },
-  { cap: 'One dance, a table', len: 107 / 24,
+  { cap: 'One dance, a table', res: 'g_dancetable_result', len: 107 / 24,
     refs: [['g_dancetable_motion', 'L', [[0.5, 0.5]], 'clip'], ['g_dancetable_pic2', 'R', [[0.5, 0.5]]],
       ['g_dancetable_pic1', 'R', [[0.52, 0.82]]]] },
-  { cap: '360° orbit', len: 124 / 24, orbit: [0.5, 0.55, 0.2, 0.07, 1],
-    refs: [['cover_man_front', 'L', [[0.5, 0.33], [0.52, 0.68]]],
-            ['g_penguin_pic7', 'R', [[0.82, 0.62]]]] },
+  { cap: 'Image to video', res: 'g_robotwalk_result', len: 124 / 24, orbit: [0.645, 0.5, 0.15, 0.055, 1],
+    refs: [['g_robotwalk_pic1', 'L', [[0.64, 0.27], [0.65, 0.7]]]] },
 ] };
 COVER.ex.reduce((t, e) => { e.t0 = t; e.seg = COVER.hold + e.len; return t + e.seg; }, 0);
 function initCover() {
@@ -6147,7 +6257,7 @@ function initCover() {
   const showTip = i => {
     const ex = COVER.ex[i], b = segs[i];
     clearTimeout(tipT);
-    tip.innerHTML = `<img src="assets/demo/${ex.refs[0][0]}.jpg" alt="" decoding="async"><b>${esc(ex.cap)}</b>`;
+    tip.innerHTML = `<img src="assets/demo/cover_thumb_${ex.res}.jpg" alt="" decoding="async"><b>${esc(ex.cap)}</b>`;
     tip.hidden = false;
     const x = b.offsetLeft + b.offsetWidth / 2, w = tip.offsetWidth, nw = nav.clientWidth;
     tip.style.left = `${cl(x - w / 2, 0, Math.max(0, nw - w))}px`;
@@ -6355,6 +6465,7 @@ initOverview();
 initSky();
 initExplainerVideos();
 initAgentDemo();
+initPhysOverlays();
 let fitTimer;
 addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitle, 80); });
 
