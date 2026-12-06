@@ -2048,12 +2048,6 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .phys-tg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .phys-tg i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; }
 .phys-tg.on i { background: var(--t-phys); border-color: var(--t-phys); }
-.phys-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; margin: 12px 0 0; font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
-.phys-key > span { display: inline-flex; align-items: center; gap: 6px; }
-.phys-key .pk-pt { width: 7px; height: 7px; border-radius: 50%; background: rgb(167, 139, 250); box-shadow: 9px 0 0 rgb(94, 234, 212), 18px 0 0 rgb(244, 114, 182); margin-right: 18px; }
-.phys-key .pk-ar { position: relative; width: 22px; height: 2px; border-radius: 1px; background: var(--t-phys); }
-.phys-key .pk-ar::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--t-phys); border-right: 0; }
-.phys-key .pk-note { font-style: italic; text-align: center; }
 
 </style>
 </head>
@@ -4293,12 +4287,7 @@ function initPhysOverlays() {
   if (!set) return;
   COMBO_GALLERY.find(t => t.id === 'phys').ex.forEach(e => {
     const panel = $(`[data-panel="${e.id}"]`, set), res = e.res.filter(c => c.overlay);
-    if (!res.length) return;
     res.forEach(c => physOverlay($(`.cb-cell[data-ref="${c.ref}"]`, panel), c.v));
-    const key = document.createElement('p');
-    key.className = 'phys-key';
-    key.innerHTML = '<span><i class="pk-pt"></i>handle points</span><span><i class="pk-ar"></i><span class="term" tabindex="0" data-tip="Derived from the simulated motion in the 4D scene, which stores no forces or masses: the acceleration of each moving part (the centroid of its handle points, 24 FPS), i.e. the net force per unit mass, drawn from the first push until it turns more than 60° away from it (on the toy cars, on the two balls only).">net force on each part</span></span><span class="pk-note">derived from the simulated motion, shown until it turns away from the first push; length and opacity ∝ √magnitude, one scale for all results</span>';
-    panel.insertBefore(key, $('.cb-tl', panel));
   });
 }
 
