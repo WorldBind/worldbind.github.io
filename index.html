@@ -626,14 +626,14 @@ table.kv.wrap td:first-child { white-space: normal; width: 34%; min-width: 9em; 
 .ov-figure.anim { transition: width 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), margin-top 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), margin-bottom 0.75s cubic-bezier(0.3, 0.7, 0.2, 1); }
 
 .ov-figure.cover:not(.played) { width: 60%; margin-top: 7.875%; margin-bottom: 7.875%; }
-.ov-figure.cover.row:not(.played) { width: 100%; margin-top: 0; margin-bottom: 15.75%; }   
+.ov-figure.cover.row:not(.played) { width: 100%; margin-top: 0; margin-bottom: calc(var(--ovc-row, 56px) + 38px); }      
 .ov-figure > .ov-play { z-index: 3; }
 .ov-figure.cover:not(.played) > .ov-play { padding-bottom: 4.5%; background: rgba(7, 6, 12, 0.06); }
 .ov-cover-v { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); background: #0c0b10; }
 .ov-cover { position: absolute; top: 0; z-index: 2; pointer-events: none; }
 .ov-cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ov-cover-v, .ov-cover, .ov-cover-cap { transition: opacity 0.35s, visibility 0s; }
-.ov-figure.played > :is(.ov-cover-v, .ov-cover, .ov-cover-cap) { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
+.ov-figure.played > :is(.ov-cover-v, .ov-cover, .ov-cover-cap, .ovc-nav) { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
 
 .ovc-card { position: absolute; margin: 0; overflow: hidden; border-radius: 10px; background: #f4f2f8; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   opacity: 0; translate: var(--dx, 0) 6px; scale: 0.94; transition: opacity 0.45s var(--d), translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d), scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d), box-shadow 0.4s; }
@@ -649,6 +649,20 @@ table.kv.wrap td:first-child { white-space: normal; width: 34%; min-width: 9em; 
 @keyframes ovc-scan { 0% { opacity: 0; -webkit-mask-position: 100% 0; mask-position: 100% 0; } 20%, 70% { opacity: 1; } 100% { opacity: 0; -webkit-mask-position: 0 0; mask-position: 0 0; } }
 .ovc-card.clip::before { content: ""; position: absolute; z-index: 1; left: 6px; bottom: 6px; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8)); }
 
+.ovc-nav { position: absolute; left: 0; right: 0; top: calc(100% + var(--ovc-row, 0px) + 12px); z-index: 4; display: flex; align-items: center; gap: 5px; padding: 7px 0; transition: opacity 0.35s, visibility 0s; }
+.ovc-seg { position: relative; flex: 1 1 0; min-width: 8px; height: 18px; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ovc-seg::before, .ovc-seg > i { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 999px; transition: height 0.18s, margin-top 0.18s; }
+.ovc-seg::before { background: rgba(255, 255, 255, 0.24); }
+.ovc-seg > i { background: rgba(255, 255, 255, 0.92); transform: scaleX(0); transform-origin: left center; }
+.ovc-seg:is(.now, :hover, :focus-visible)::before, .ovc-seg:is(.now, :hover, :focus-visible) > i { height: 5px; margin-top: -2.5px; }
+.ovc-seg.now > i { background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.45); }
+.ovc-seg:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.75); outline-offset: 2px; }
+.ovc-tip { position: absolute; top: calc(100% - 3px); z-index: 5; display: flex; align-items: center; gap: 9px; max-width: 100%; padding: 5px 13px 5px 5px; border-radius: 999px; background: rgba(12, 10, 20, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font: 650 var(--fs-sm)/1.2 var(--sans); white-space: nowrap; pointer-events: none; opacity: 0; translate: 0 -4px; transition: opacity 0.18s, translate 0.18s; }   
+.ovc-tip.in { opacity: 1; translate: 0 0; }
+.ovc-tip img { flex: none; width: 46px; height: 28px; border-radius: 7px; object-fit: cover; background: #f4f2f8; }
+@media (max-width: 700px) { .ovc-nav { gap: 4px; padding: 9px 0; } .ovc-tip { font-size: var(--fs-xs); } .ovc-tip img { width: 38px; height: 23px; } }
+
+
 .ov-cover-cap { position: absolute; z-index: 3; top: 3.4%; left: 2.6%; margin: 0; display: flex; align-items: center; gap: 8px; max-width: 92%; padding: 8px 16px 8px 13px; border-radius: 999px;
   background: rgba(12, 10, 20, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font: 650 var(--fs-h4)/1.2 var(--sans); letter-spacing: 0.01em; white-space: nowrap; pointer-events: none;   
   opacity: 0; translate: 0 -4px; }
@@ -657,7 +671,7 @@ table.kv.wrap td:first-child { white-space: normal; width: 34%; min-width: 9em; 
 @media (max-width: 700px) { .ov-figure.cover:not(.played) > .ov-play { padding-bottom: 3%; } .ov-figure.cover:not(.played) > .ov-play span { gap: 8px; padding: 4px 12px 4px 4px; font-size: var(--fs-xs); }
   .ov-figure.cover:not(.played) > .ov-play i { width: 26px; height: 26px; } .ov-figure.cover:not(.played) > .ov-play i::before { margin-left: 2px; border-width: 5px 0 5px 8px; } }
 @media (max-width: 700px) { .ov-cover-cap { gap: 6px; padding: 4px 10px 4px 8px; font-size: var(--fs-xs); } .ov-cover-cap i { width: 7px; height: 7px; } }
-@media (prefers-reduced-motion: reduce) { .ov-figure.anim, .ovc-card, .ov-cover-cap.in { transition: none; } .ovc-card.bind::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ov-figure.anim, .ovc-card, .ov-cover-cap.in, .ovc-tip { transition: none; } .ovc-card.bind::after { animation: none; } }
 @media (max-width: 760px) {
   .site-header { padding: 12px 16px; }
   .section-heading { grid-template-columns: 1fr; gap: 12px; }
@@ -6062,23 +6076,34 @@ function initCover() {
         });
       }
     } else {
-      const n = cards.length, gap = 6, h = G.row - 4;
-      cards.forEach(c => { c.h = h; c.w = h * Math.min(c.ar, 1.6); });
-      const tot = cards.reduce((a, c) => a + c.w, 0) + gap * (n - 1), s = Math.min(1, (G.W - 8) / tot);
-      let x = (G.W - tot * s) / 2;
-      cards.forEach(c => { c.w *= s; c.h *= s; c.x = x; c.y = fh + 12; x += c.w + gap * s; c.p0 = [c.x + c.w / 2, c.y]; });
+      const gap = 8, per = Math.ceil(cards.length / G.lines), unit = (G.row - (G.lines - 1) * gap) / G.lines;
+      cards.forEach(c => { c.h = unit; c.w = unit * Math.min(c.ar, 1.6); });
+      const rows = Array.from({ length: G.lines }, (_, r) => cards.slice(r * per, (r + 1) * per)).filter(cs => cs.length);
+      const s = Math.min(1, ...rows.map(cs => (G.W - 8) / (cs.reduce((a, c) => a + c.w, 0) + gap * (cs.length - 1))));
+      let y = fh + 12;
+      rows.forEach(cs => {
+        const tot = (cs.reduce((a, c) => a + c.w, 0) + gap * (cs.length - 1)) * s;
+        let x = (G.W - tot) / 2;
+        cs.forEach(c => { c.w *= s; c.h *= s; c.x = x; c.y = y; x += c.w + gap * s; c.p0 = [c.x + c.w / 2, c.y]; });
+        y += unit * s + gap;
+      });
+      G.row = y - gap - (fh + 12);
     }
     cards.forEach(c => Object.assign(c.el.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` }));
   };
   const layout = () => {
     const pw = fig.parentElement.clientWidth - parseFloat(getComputedStyle(fig.parentElement).paddingLeft) - parseFloat(getComputedStyle(fig.parentElement).paddingRight);
-    const fw = fig.clientWidth, fh = rv.offsetHeight, m = Math.max(0, (pw - fw) / 2), side = m >= 90, row = side ? 0 : Math.min(cl(fw * 0.15, 34, 64), 0.1575 * pw - 18);
-    const W = fw + 2 * m, H = fh + (side ? 0 : row + 16), dpr = Math.min(devicePixelRatio || 1, 2);
-    G = { fw, fh, m, side, row, W, H, dpr };
+    const fw = fig.clientWidth, fh = rv.offsetHeight, m = Math.max(0, (pw - fw) / 2), side = m >= 120;
+    const lines = side || cards.length <= 3 ? 1 : 2;
+    const W = fw + 2 * m, dpr = Math.min(devicePixelRatio || 1, 2);
+    G = { fw, fh, m, side, lines, row: side ? 0 : cl(fw * 0.26, 54, 104) * lines + (lines - 1) * 8, W, H: fh, dpr };
     fig.classList.toggle('row', !side);
-    Object.assign(lay.style, { left: `${-m}px`, width: `${W}px`, height: `${H}px` });
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    place(); idle = false;
+    place();
+    G.H = fh + (side ? 0 : G.row + 16);
+    Object.assign(lay.style, { left: `${-m}px`, width: `${W}px`, height: `${G.H}px` });
+    cv.width = Math.round(W * dpr); cv.height = Math.round(G.H * dpr);
+    fig.style.setProperty('--ovc-row', `${side ? 0 : G.row + 16}px`);
+    idle = false;
   };
   const show = i => {
     k = i; const ex = COVER.ex[i];
@@ -6095,8 +6120,55 @@ function initCover() {
       return { el, side, at, col, j, ar: cl(d[0] / d[1], 0.45, 3), fresh: true };
     });
     chip.innerHTML = `<i style="--c: ${COL[0]}"></i><b>${ex.cap}</b>`;
-    place();
+    layout();
   };
+  
+  const nav = make('nav', 'ovc-nav'), tip = make('div', 'ovc-tip');
+  nav.setAttribute('aria-label', 'Examples in the cover reel');
+  const segs = COVER.ex.map((ex, i) => {
+    const b = make('button', 'ovc-seg', { type: 'button' });
+    b.style.flex = `${ex.len}`;
+    b.dataset.i = i;
+    b.setAttribute('aria-label', `${ex.cap} (example ${i + 1} of ${COVER.ex.length})`);
+    b.append(make('i', ''));
+    nav.append(b);
+    return b;
+  });
+  nav.append(tip);
+  fig.append(nav);
+  let kb = -1, tipT = 0;
+  const mark = (i, p) => {
+    if (i !== kb) {
+      kb = i;
+      segs.forEach((b, j) => { b.classList.toggle('now', j === i); b.setAttribute('aria-current', j === i ? 'true' : 'false'); if (j !== i) b.firstElementChild.style.transform = `scaleX(${j < i ? 1 : 0})`; });
+    }
+    segs[i].firstElementChild.style.transform = `scaleX(${p})`;
+  };
+  const showTip = i => {
+    const ex = COVER.ex[i], b = segs[i];
+    clearTimeout(tipT);
+    tip.innerHTML = `<img src="assets/demo/${ex.refs[0][0]}.jpg" alt="" decoding="async"><b>${esc(ex.cap)}</b>`;
+    tip.hidden = false;
+    const x = b.offsetLeft + b.offsetWidth / 2, w = tip.offsetWidth, nw = nav.clientWidth;
+    tip.style.left = `${cl(x - w / 2, 0, Math.max(0, nw - w))}px`;
+    requestAnimationFrame(() => tip.classList.add('in'));
+  };
+  const hideTip = (ms = 160) => { tip.classList.remove('in'); clearTimeout(tipT); tipT = setTimeout(() => { tip.hidden = true; }, ms); };
+  const seek = i => {
+    rv.currentTime = COVER.ex[i].t0 + 0.02;
+    mark(i, 0);
+    if (!on) { show(i); cards.forEach(c => c.el.classList.add('in', 'rest')); chip.classList.add('in'); }
+  };
+  nav.addEventListener('pointerover', e => { const b = e.target.closest('.ovc-seg'); if (b && e.pointerType !== 'touch') showTip(+b.dataset.i); });
+  nav.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideTip(); });
+  nav.addEventListener('focusin', e => { const b = e.target.closest('.ovc-seg'); if (b) showTip(+b.dataset.i); });
+  nav.addEventListener('focusout', () => hideTip());
+  nav.addEventListener('click', e => {
+    const b = e.target.closest('.ovc-seg');
+    if (!b) return;
+    const i = +b.dataset.i;
+    seek(i); showTip(i); hideTip(1600);
+  });
   const bez = (a, b, c, d, t) => { const s = 1 - t; return [0, 1].map(q => s * s * s * a[q] + 3 * s * s * t * b[q] + 3 * s * t * t * c[q] + t * t * t * d[q]); };
   const draw = u => {
     const { fw, fh, m, dpr } = G, ex = COVER.ex[k], P = a => [m + a[0] * fw, a[1] * fh], D = Math.hypot(fw, fh), R = Math.min(12, fw * 0.02);
@@ -6163,6 +6235,7 @@ function initCover() {
     const t = rv.currentTime, j = COVER.ex.findIndex(e => t < e.t0 + e.seg), i = j < 0 ? COVER.ex.length - 1 : j, ex = COVER.ex[i], u = t - ex.t0, seg = ex.seg;
     const busy = Math.max(2.8, ex.orbit ? 1.8 + ex.orbit[4] : 0);
     if (i !== k) show(i);
+    mark(i, cl(u / seg, 0, 1));
     cards.forEach(c => {
       c.el.classList.toggle('in', !c.fresh && u < seg - 0.5);
       c.el.classList.toggle('bind', u > 0.3 + c.j * 0.07 && u < 2.3);
@@ -6197,7 +6270,7 @@ function initCover() {
   let rt;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (still || k < 0) { show(k < 0 ? 0 : k); cards.forEach(c => c.el.classList.add('in', 'rest')); chip.classList.add('in'); } }, 80); }).observe(fig);
   if (still) rv.addEventListener('loadeddata', () => { rv.currentTime = COVER.hold + 1.5; }, { once: true });
-  layout(); show(0); cards.forEach(c => c.el.classList.add('in', 'rest')); chip.classList.add('in');
+  layout(); show(0); cards.forEach(c => c.el.classList.add('in', 'rest')); chip.classList.add('in'); mark(0, 0);
 }
 
 
