@@ -6189,8 +6189,9 @@ function initCover() {
     cards.forEach(c => Object.assign(c.el.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` }));
   };
   const layout = () => {
+    if (fig.classList.contains('played')) return;
     const pw = fig.parentElement.clientWidth - parseFloat(getComputedStyle(fig.parentElement).paddingLeft) - parseFloat(getComputedStyle(fig.parentElement).paddingRight);
-    const fw = fig.clientWidth, fh = rv.offsetHeight, m = Math.max(0, (pw - fw) / 2), side = m >= 120;
+    const fw = fig.clientWidth, fh = rv.offsetHeight, m = Math.max(0, (pw - fw) / 2), side = pw * 0.2 >= 120;
     const lines = side || cards.length <= 3 ? 1 : 2;
     const W = fw + 2 * m, dpr = Math.min(devicePixelRatio || 1, 2);
     G = { fw, fh, m, side, lines, row: side ? 0 : cl(fw * 0.26, 54, 104) * lines + (lines - 1) * 8, W, H: fh, dpr };
