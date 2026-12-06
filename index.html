@@ -4297,7 +4297,7 @@ function initPhysOverlays() {
     res.forEach(c => physOverlay($(`.cb-cell[data-ref="${c.ref}"]`, panel), c.v));
     const key = document.createElement('p');
     key.className = 'phys-key';
-    key.innerHTML = '<span><i class="pk-pt"></i>handle points</span><span><i class="pk-ar"></i><span class="term" tabindex="0" data-tip="Derived from the simulated motion in the 4D scene, which stores no forces or masses: the acceleration of each moving part (the centroid of its handle points, 24 FPS), i.e. the net force per unit mass, drawn while the part is in the guidance.">net force on each part</span></span><span class="pk-note">derived from the simulated motion; length and opacity ∝ √magnitude, one scale for all results</span>';
+    key.innerHTML = '<span><i class="pk-pt"></i>handle points</span><span><i class="pk-ar"></i><span class="term" tabindex="0" data-tip="Derived from the simulated motion in the 4D scene, which stores no forces or masses: the acceleration of each moving part (the centroid of its handle points, 24 FPS), i.e. the net force per unit mass, drawn from the first push until it turns more than 60° away from it (on the toy cars, on the two balls only).">net force on each part</span></span><span class="pk-note">derived from the simulated motion, shown until it turns away from the first push; length and opacity ∝ √magnitude, one scale for all results</span>';
     panel.insertBefore(key, $('.cb-tl', panel));
   });
 }
@@ -6138,24 +6138,22 @@ function initExplainerVideos() {
 
 
 const COVER = { hold: 1.5, ex: [
-  { cap: 'Bullet-time', res: 'c_bt_horse_both', len: 158 / 24, orbit: [0.45, 0.47, 0.23, 0.08, 1],
-    refs: [['c_bt_horse_source', 'L', [[0.44, 0.6], [0.48, 0.33]], 'clip']] },
   { cap: 'Multi-reference composition', res: 'g_swap_result', len: 4.5,
     refs: [['cover_girl_front', 'L', [[0.23, 0.45]]],
             ['g_lobby_pic6', 'L', [[0.4, 0.5]]], ['g_lobby_pic5', 'L', [[0.07, 0.65]]],
       ['g_swap_pic1', 'R', [[0.62, 0.18]]], ['g_lobby_pic8', 'R', [[0.62, 0.52]]], ['g_lobby_pic7', 'R', [[0.52, 0.53]]]] },
-  { cap: 'First to third person', res: 'g_citycar_result', len: 124 / 24,
-    refs: [['g_citycar_source', 'L', [[0.5, 0.62], [0.62, 0.38]], 'clip']] },
-  { cap: 'Third to first person', res: 'g_robot_result', len: 132 / 24,
-    refs: [['g_robot_source', 'L', [[0.79, 0.62], [0.7, 0.24]], 'clip']] },
-  { cap: 'Motion transfer & recomposition', res: 'g_trio_result', len: 4.5,
-    refs: [['g_trio_motion', 'L', [[0.21, 0.45], [0.52, 0.5], [0.85, 0.62]], 'clip'], ['g_duet_pic2', 'L', [[0.21, 0.45]]],
-      ['c_pandalong_pic2', 'R', [[0.52, 0.5]]], ['g_relay_pic4', 'R', [[0.85, 0.62]]], ['c_pandalong_pic1', 'R', [[0.66, 0.83]]]] },
+  { cap: 'Image to video', res: 'g_robotwalk_result', len: 124 / 24, orbit: [0.645, 0.5, 0.15, 0.055, 1],
+    refs: [['g_robotwalk_pic1', 'L', [[0.64, 0.27], [0.65, 0.7]]]] },
   { cap: 'One dance, a table', res: 'g_dancetable_result', len: 107 / 24,
     refs: [['g_dancetable_motion', 'L', [[0.5, 0.5]], 'clip'], ['g_dancetable_pic2', 'R', [[0.5, 0.5]]],
       ['g_dancetable_pic1', 'R', [[0.52, 0.82]]]] },
-  { cap: 'Image to video', res: 'g_robotwalk_result', len: 124 / 24, orbit: [0.645, 0.5, 0.15, 0.055, 1],
-    refs: [['g_robotwalk_pic1', 'L', [[0.64, 0.27], [0.65, 0.7]]]] },
+  { cap: 'Bullet-time', res: 'c_bt_splash_result', len: 158 / 24, orbit: [0.5, 0.6, 0.17, 0.065, 1],
+    refs: [['c_bt_splash_source', 'L', [[0.5, 0.65], [0.51, 0.4]], 'clip']] },
+  { cap: 'First to third person', res: 'g_citycar_result', len: 124 / 24,
+    refs: [['g_citycar_source', 'L', [[0.5, 0.62], [0.62, 0.38]], 'clip']] },
+  { cap: 'Motion transfer & recomposition', res: 'g_trio_result', len: 4.5,
+    refs: [['g_trio_motion', 'L', [[0.21, 0.45], [0.52, 0.5], [0.85, 0.62]], 'clip'], ['g_duet_pic2', 'L', [[0.21, 0.45]]],
+      ['c_pandalong_pic2', 'R', [[0.52, 0.5]]], ['g_relay_pic4', 'R', [[0.85, 0.62]]], ['c_pandalong_pic1', 'R', [[0.66, 0.83]]]] },
 ] };
 COVER.ex.reduce((t, e) => { e.t0 = t; e.seg = COVER.hold + e.len; return t + e.seg; }, 0);
 function initCover() {
