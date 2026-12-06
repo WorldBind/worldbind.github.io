@@ -200,6 +200,7 @@ details.spec > summary span.idea { color: #2b3d57; min-width: 0; }
 
 :root { --ov-fade: 480px; --ov-drop: 0.25; }   
 @media (orientation: portrait) { :root { --ov-fade: 280px; } }
+@media (max-width: 600px) { :root { --ov-fade: 170px; } }   
 
 .ov-band::before { background:
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .045'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
@@ -625,7 +626,7 @@ table.kv.wrap td:first-child { white-space: normal; width: 34%; min-width: 9em; 
 .ov-figure.anim { transition: width 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), margin-top 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), margin-bottom 0.75s cubic-bezier(0.3, 0.7, 0.2, 1); }
 
 .ov-figure.cover:not(.played) { width: 60%; margin-top: 7.875%; margin-bottom: 7.875%; }
-.ov-figure.cover.row:not(.played) { margin-top: 0; margin-bottom: 15.75%; }
+.ov-figure.cover.row:not(.played) { width: 100%; margin-top: 0; margin-bottom: 15.75%; }   
 .ov-figure > .ov-play { z-index: 3; }
 .ov-figure.cover:not(.played) > .ov-play { padding-bottom: 4.5%; background: rgba(7, 6, 12, 0.06); }
 .ov-cover-v { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); background: #0c0b10; }
@@ -799,8 +800,7 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .ad-who b { font-size: var(--fs-md); white-space: nowrap; }
 .ad-who small { font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
 .ad-who .live-dot { margin-right: 6px; animation: ad-live 2s ease-in-out infinite; }
-.av { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }   
-.av img { width: 100%; height: 100%; object-fit: contain; }
+.av { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(var(--card-solid), var(--card-solid)) padding-box, var(--xyz) border-box; font: 500 14.5px/1 var(--serif); color: var(--accent); }   
 .ad-ctl { display: flex; gap: 5px; }
 .ad-ctl button { border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 5px 11px; font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
 .ad-ctl button:hover { border-color: var(--line-2); color: var(--ink); }
@@ -1003,7 +1003,8 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
   .tabbar.ex-list button { flex: 0 0 260px; scroll-snap-align: start; }
 }
 @media (max-width: 600px) {
-  .ex-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "res res" "in ctl"; }
+  .ex-grid { grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr); grid-template-areas: "res res" "in ctl"; }   
+  .rv-hint { display: none; }   
   .ex-res .ex-media { aspect-ratio: 16 / 9; }
   .ex-head { flex-direction: column; gap: 8px; }
 }
@@ -2109,7 +2110,7 @@ document.documentElement.classList.add('ov-dark');
 <div class="ad-scenes"><button aria-expanded="false" class="ad-scene-now" type="button"></button><div aria-label="Agent sessions" class="ad-tabs" role="tablist"></div></div>
 <div class="ad-window">
 <div class="ad-head">
-<span class="ad-who"><span aria-hidden="true" class="av"><img alt="" src="assets/planet-icon.svg"/></span><b><span class="method">WorldBind</span> agent</b><small><i class="live-dot"></i>Blender connected</small></span>
+<span class="ad-who"><span aria-hidden="true" class="av">W</span><b><span class="method">WorldBind</span> agent</b><small><i class="live-dot"></i>Blender connected</small></span>
 <span class="ad-ctl"><button aria-pressed="false" class="ad-play" type="button">❚❚ Pause</button><button aria-label="Playback speed" class="ad-speed" type="button">1×</button><button aria-label="Restart session" class="ad-restart" type="button">↺</button></span>
 </div>
 <div class="ad-main">
@@ -3652,14 +3653,14 @@ function initAgentDemo() {
     }
     if (step.who === 'tools') {
       el.className = 'ad-msg agent tools';
-      el.innerHTML = `<span class="av" aria-hidden="true"><img src="assets/planet-icon.svg" alt=""></span><div class="tc"><button class="tc-h" type="button" aria-expanded="true"><span class="tc-badge ${step.via === 'WorldBind' ? 'wb' : ''}">${wb(step.via)}</span><span class="tc-n">${step.calls.length} tool call${step.calls.length > 1 ? 's' : ''}<i class="tc-x" aria-hidden="true"></i></span></button>
+      el.innerHTML = `<span class="av" aria-hidden="true">W</span><div class="tc"><button class="tc-h" type="button" aria-expanded="true"><span class="tc-badge ${step.via === 'WorldBind' ? 'wb' : ''}">${wb(step.via)}</span><span class="tc-n">${step.calls.length} tool call${step.calls.length > 1 ? 's' : ''}<i class="tc-x" aria-hidden="true"></i></span></button>
         <ol>${step.calls.map(([fn, arg, res]) => `<li><i class="tc-s" aria-hidden="true"></i><code>${esc(fn)}</code><span class="tc-a">${wb(arg)}</span><span class="tc-r">${wb(res)}</span></li>`).join('')}</ol>
         ${step.gen ? `<div class="tc-gen" style="--k:${step.gen.k};--n:${step.gen.n}"><div class="bar"><i class="wbp"></i><i class="basep"></i></div><span class="tc-gl">Denoising: steps 1–${step.gen.k} with <b><span class="method">WorldBind</span></b> (XYZ guidance), ${step.gen.k + 1}–${step.gen.n} with the base model</span></div>` : ''}</div>`;
       $('.tc-h', el).onclick = () => fold(el, !$('.tc', el).classList.contains('folded'));
       return el;
     }
     el.className = 'ad-msg agent' + (step.card ? ' with-card' : '');
-    el.innerHTML = `<span class="av" aria-hidden="true"><img src="assets/planet-icon.svg" alt=""></span><div class="b"><p>${wb(step.text)}</p>${step.card ? `<div class="card-host">${cardHTML(step.card)}</div>` : ''}</div>`;
+    el.innerHTML = `<span class="av" aria-hidden="true">W</span><div class="b"><p>${wb(step.text)}</p>${step.card ? `<div class="card-host">${cardHTML(step.card)}</div>` : ''}</div>`;
     return el;
   }
   const finishTools = el => { $$('li', el).forEach(li => li.className = 'done'); const g = $('.tc-gen', el); if (g) g.style.setProperty('--p', 1); };
@@ -3681,7 +3682,7 @@ function initAgentDemo() {
     if (step.who === 'divider') { append(msg(step)); await wait(500, my); return; }
 
     const dots = document.createElement('div');
-    dots.className = 'ad-msg agent thinking'; dots.innerHTML = '<span class="av" aria-hidden="true"><img src="assets/planet-icon.svg" alt=""></span><div class="b"><i></i><i></i><i></i></div>';
+    dots.className = 'ad-msg agent thinking'; dots.innerHTML = '<span class="av" aria-hidden="true">W</span><div class="b"><i></i><i></i><i></i></div>';
     log.appendChild(dots); scroll();
     await wait(step.who === 'tools' ? 450 : 650, my);
     dots.remove();
