@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="assets/planet-icon.svg" rel="icon" type="image/svg+xml"/> 
 <meta content="noindex, nofollow" name="robots"/>
 <title>WorldBind: Explicit Correspondence Makes 4D Composition Easy</title>
 <style>
@@ -798,7 +799,8 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .ad-who b { font-size: var(--fs-md); white-space: nowrap; }
 .ad-who small { font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
 .ad-who .live-dot { margin-right: 6px; animation: ad-live 2s ease-in-out infinite; }
-.av { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(var(--card-solid), var(--card-solid)) padding-box, var(--xyz) border-box; font: 500 14.5px/1 var(--serif); color: var(--accent); }
+.av { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }   
+.av img { width: 100%; height: 100%; object-fit: contain; }
 .ad-ctl { display: flex; gap: 5px; }
 .ad-ctl button { border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 5px 11px; font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
 .ad-ctl button:hover { border-color: var(--line-2); color: var(--ink); }
@@ -2107,7 +2109,7 @@ document.documentElement.classList.add('ov-dark');
 <div class="ad-scenes"><button aria-expanded="false" class="ad-scene-now" type="button"></button><div aria-label="Agent sessions" class="ad-tabs" role="tablist"></div></div>
 <div class="ad-window">
 <div class="ad-head">
-<span class="ad-who"><span aria-hidden="true" class="av">W</span><b><span class="method">WorldBind</span> agent</b><small><i class="live-dot"></i>Blender connected</small></span>
+<span class="ad-who"><span aria-hidden="true" class="av"><img alt="" src="assets/planet-icon.svg"/></span><b><span class="method">WorldBind</span> agent</b><small><i class="live-dot"></i>Blender connected</small></span>
 <span class="ad-ctl"><button aria-pressed="false" class="ad-play" type="button">❚❚ Pause</button><button aria-label="Playback speed" class="ad-speed" type="button">1×</button><button aria-label="Restart session" class="ad-restart" type="button">↺</button></span>
 </div>
 <div class="ad-main">
@@ -3650,14 +3652,14 @@ function initAgentDemo() {
     }
     if (step.who === 'tools') {
       el.className = 'ad-msg agent tools';
-      el.innerHTML = `<span class="av" aria-hidden="true">W</span><div class="tc"><button class="tc-h" type="button" aria-expanded="true"><span class="tc-badge ${step.via === 'WorldBind' ? 'wb' : ''}">${wb(step.via)}</span><span class="tc-n">${step.calls.length} tool call${step.calls.length > 1 ? 's' : ''}<i class="tc-x" aria-hidden="true"></i></span></button>
+      el.innerHTML = `<span class="av" aria-hidden="true"><img src="assets/planet-icon.svg" alt=""></span><div class="tc"><button class="tc-h" type="button" aria-expanded="true"><span class="tc-badge ${step.via === 'WorldBind' ? 'wb' : ''}">${wb(step.via)}</span><span class="tc-n">${step.calls.length} tool call${step.calls.length > 1 ? 's' : ''}<i class="tc-x" aria-hidden="true"></i></span></button>
         <ol>${step.calls.map(([fn, arg, res]) => `<li><i class="tc-s" aria-hidden="true"></i><code>${esc(fn)}</code><span class="tc-a">${wb(arg)}</span><span class="tc-r">${wb(res)}</span></li>`).join('')}</ol>
         ${step.gen ? `<div class="tc-gen" style="--k:${step.gen.k};--n:${step.gen.n}"><div class="bar"><i class="wbp"></i><i class="basep"></i></div><span class="tc-gl">Denoising: steps 1–${step.gen.k} with <b><span class="method">WorldBind</span></b> (XYZ guidance), ${step.gen.k + 1}–${step.gen.n} with the base model</span></div>` : ''}</div>`;
       $('.tc-h', el).onclick = () => fold(el, !$('.tc', el).classList.contains('folded'));
       return el;
     }
     el.className = 'ad-msg agent' + (step.card ? ' with-card' : '');
-    el.innerHTML = `<span class="av" aria-hidden="true">W</span><div class="b"><p>${wb(step.text)}</p>${step.card ? `<div class="card-host">${cardHTML(step.card)}</div>` : ''}</div>`;
+    el.innerHTML = `<span class="av" aria-hidden="true"><img src="assets/planet-icon.svg" alt=""></span><div class="b"><p>${wb(step.text)}</p>${step.card ? `<div class="card-host">${cardHTML(step.card)}</div>` : ''}</div>`;
     return el;
   }
   const finishTools = el => { $$('li', el).forEach(li => li.className = 'done'); const g = $('.tc-gen', el); if (g) g.style.setProperty('--p', 1); };
@@ -3679,7 +3681,7 @@ function initAgentDemo() {
     if (step.who === 'divider') { append(msg(step)); await wait(500, my); return; }
 
     const dots = document.createElement('div');
-    dots.className = 'ad-msg agent thinking'; dots.innerHTML = '<span class="av" aria-hidden="true">W</span><div class="b"><i></i><i></i><i></i></div>';
+    dots.className = 'ad-msg agent thinking'; dots.innerHTML = '<span class="av" aria-hidden="true"><img src="assets/planet-icon.svg" alt=""></span><div class="b"><i></i><i></i><i></i></div>';
     log.appendChild(dots); scroll();
     await wait(step.who === 'tools' ? 450 : 650, my);
     dots.remove();
