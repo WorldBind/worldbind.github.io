@@ -642,8 +642,9 @@ table.kv.wrap td:first-child { white-space: normal; width: 34%; min-width: 9em; 
 .ovc-card.in { opacity: 1; translate: 0 0; scale: 1; }
 .ovc-card.in.rest { opacity: 0.72; }
 .ovc-card > img, .ovc-card > video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ovc-card > .ovc-src { position: absolute; z-index: 2; top: 5px; left: 5px; max-width: calc(100% - 10px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: 1px 7px; border-radius: 999px; background: rgba(7, 6, 12, 0.66); color: #fff; font-size: var(--fs-2xs); font-weight: 600; line-height: 1.6; letter-spacing: 0.01em; }   
+.ovc-cr { position: absolute; margin: 0; font-size: var(--fs-2xs); font-weight: 500; line-height: 1.4; text-align: center; color: rgba(232, 226, 255, 0.74); text-wrap: balance;
+  opacity: 0; transition: opacity 0.45s var(--d, 0s); pointer-events: none; }   
+.ovc-card.in + .ovc-cr { opacity: 1; }
 .ovc-card.bind { box-shadow: 0 0 0 2px rgba(var(--c), 0.95), 0 0 26px rgba(var(--c), 0.55), 0 10px 28px rgba(0, 0, 0, 0.45); }
 .ovc-card::after { content: ""; position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(112deg, rgba(var(--c), 0) 0 7px, rgba(var(--c), 0.6) 7px 8.5px);
   -webkit-mask: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%) 0 0 / 300% 100% no-repeat; mask: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%) 0 0 / 300% 100% no-repeat; }
@@ -6139,7 +6140,7 @@ const COVER = { hold: 1.5, ex: [
     refs: [['g_dancetable_motion', 'L', [[0.5, 0.5]], 'clip'], ['g_dancetable_pic2', 'R', [[0.5, 0.5]]],
       ['g_dancetable_pic1', 'R', [[0.52, 0.82]]]] },
   { cap: 'Bullet-time', res: 'c_bt_splash_result', len: 158 / 24, orbit: [0.5, 0.6, 0.17, 0.065, 1],
-    refs: [['c_bt_splash_source', 'L', [[0.5, 0.65], [0.51, 0.4]], 'clip', 'Source video: Atlas']] },
+    refs: [['c_bt_splash_source', 'L', [[0.5, 0.65], [0.51, 0.4]], 'clip', 'Input video from Atlas; result generated from it with <span class="method">WorldBind</span>.']] },
   { cap: 'First to third person', res: 'g_citycar_result', len: 124 / 24,
     refs: [['g_citycar_source', 'L', [[0.5, 0.62], [0.62, 0.38]], 'clip']] },
   { cap: 'Motion transfer & recomposition', res: 'g_trio_result', len: 4.5,
@@ -6159,6 +6160,7 @@ function initCover() {
   const COL = ['167, 139, 250', '94, 234, 212', '244, 114, 182', '251, 191, 36', '125, 211, 252', '190, 242, 100'];
   const ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x)), cl = (x, a, b) => Math.min(b, Math.max(a, x));
   let G = null, k = -1, cards = [], idle = false, started = 0;
+  const crH = (c, w) => { c.cw = w; if (!c.cr) return 0; c.cr.style.width = `${w}px`; return c.cr.offsetHeight + 6; };
   const place = () => {
     if (!G) return;
     const { fw, fh, m } = G;
@@ -6166,11 +6168,11 @@ function initCover() {
       const maxW = Math.min(0.78 * m, 210), gap = Math.max(8, fh * 0.035);
       for (const s of ['L', 'R']) {
         const cs = cards.filter(c => c.side === s), hB = Math.min((fh * 0.94 - gap * (cs.length - 1)) / Math.max(1, cs.length), fh * 0.46);
-        cs.forEach(c => { c.w = Math.min(maxW, hB * c.ar); c.h = c.w / c.ar; });
-        let y = (fh - cs.reduce((a, c) => a + c.h, 0) - gap * (cs.length - 1)) / 2;
+        cs.forEach(c => { c.w = Math.min(maxW, hB * c.ar); c.h = c.w / c.ar; c.ch = crH(c, c.w); });
+        let y = (fh - cs.reduce((a, c) => a + c.h + c.ch, 0) - gap * (cs.length - 1)) / 2;
         cs.forEach((c, i) => {
           const off = m * 0.16 + (i % 2) * m * 0.07;
-          c.x = s === 'L' ? m - off - c.w : m + fw + off; c.y = y; y += c.h + gap;
+          c.x = s === 'L' ? m - off - c.w : m + fw + off; c.y = y; y += c.h + c.ch + gap;
           c.p0 = [s === 'L' ? c.x + c.w : c.x, c.y + c.h / 2];
         });
       }
@@ -6183,12 +6185,13 @@ function initCover() {
       rows.forEach(cs => {
         const tot = (cs.reduce((a, c) => a + c.w, 0) + gap * (cs.length - 1)) * s;
         let x = (G.W - tot) / 2;
-        cs.forEach(c => { c.w *= s; c.h *= s; c.x = x; c.y = y; x += c.w + gap * s; c.p0 = [c.x + c.w / 2, c.y]; });
-        y += unit * s + gap;
+        cs.forEach(c => { c.w *= s; c.h *= s; c.x = x; c.y = y; x += c.w + gap * s; c.p0 = [c.x + c.w / 2, c.y]; c.ch = crH(c, Math.min(G.W - 8, Math.max(c.w, 230))); });
+        y += unit * s + gap + Math.max(0, ...cs.map(c => c.ch));
       });
       G.row = y - gap - (fh + 12);
     }
     cards.forEach(c => Object.assign(c.el.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` }));
+    cards.forEach(c => { if (c.cr) Object.assign(c.cr.style, { left: `${cl(c.x + c.w / 2 - c.cw / 2, 4, G.W - 4 - c.cw)}px`, top: `${c.y + c.h + 6}px` }); });
   };
   const layout = () => {
     if (fig.classList.contains('played')) return;
@@ -6207,7 +6210,7 @@ function initCover() {
   };
   const show = i => {
     k = i; const ex = COVER.ex[i];
-    cards.forEach(c => c.el.remove());
+    cards.forEach(c => { c.el.remove(); if (c.cr) c.cr.remove(); });
     cards = ex.refs.map(([id, side, at, clip, credit], j) => {
       const el = make('figure', `ovc-card ${side}${clip ? ' clip' : ''}`), col = COL[j % COL.length];
       el.style.cssText = `--c: ${col}; --d: ${(j * 0.07).toFixed(2)}s`;
@@ -6215,10 +6218,11 @@ function initCover() {
         : make('img', '', { src: `assets/demo/${id}.jpg`, alt: '', decoding: 'async' });
       if (clip) { md.setAttribute('muted', ''); md.dataset.src = `assets/demo/${id}.mp4`; }
       el.append(md);
-      if (credit) el.append(make('figcaption', 'ovc-src', { textContent: credit }));
       lay.append(el);
+      const cr = credit ? make('p', 'ovc-cr', { innerHTML: credit }) : null;
+      if (cr) lay.append(cr);
       const d = (typeof DEMO_DIMS !== 'undefined' && DEMO_DIMS[id]) || [4, 3];
-      return { el, side, at, col, j, ar: cl(d[0] / d[1], 0.45, 3), fresh: true };
+      return { el, cr, side, at, col, j, ar: cl(d[0] / d[1], 0.45, 3), fresh: true };
     });
     chip.innerHTML = `<i style="--c: ${COL[0]}"></i><b>${ex.cap}</b>`;
     layout();
