@@ -642,6 +642,8 @@ table.kv.wrap td:first-child { white-space: normal; width: 34%; min-width: 9em; 
 .ovc-card.in { opacity: 1; translate: 0 0; scale: 1; }
 .ovc-card.in.rest { opacity: 0.72; }
 .ovc-card > img, .ovc-card > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ovc-card > .ovc-src { position: absolute; z-index: 2; top: 5px; left: 5px; max-width: calc(100% - 10px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 1px 7px; border-radius: 999px; background: rgba(7, 6, 12, 0.66); color: #fff; font-size: var(--fs-2xs); font-weight: 600; line-height: 1.6; letter-spacing: 0.01em; }   
 .ovc-card.bind { box-shadow: 0 0 0 2px rgba(var(--c), 0.95), 0 0 26px rgba(var(--c), 0.55), 0 10px 28px rgba(0, 0, 0, 0.45); }
 .ovc-card::after { content: ""; position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(112deg, rgba(var(--c), 0) 0 7px, rgba(var(--c), 0.6) 7px 8.5px);
   -webkit-mask: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%) 0 0 / 300% 100% no-repeat; mask: linear-gradient(90deg, transparent 30%, #000 45%, #000 55%, transparent 70%) 0 0 / 300% 100% no-repeat; }
@@ -6137,7 +6139,7 @@ const COVER = { hold: 1.5, ex: [
     refs: [['g_dancetable_motion', 'L', [[0.5, 0.5]], 'clip'], ['g_dancetable_pic2', 'R', [[0.5, 0.5]]],
       ['g_dancetable_pic1', 'R', [[0.52, 0.82]]]] },
   { cap: 'Bullet-time', res: 'c_bt_splash_result', len: 158 / 24, orbit: [0.5, 0.6, 0.17, 0.065, 1],
-    refs: [['c_bt_splash_source', 'L', [[0.5, 0.65], [0.51, 0.4]], 'clip']] },
+    refs: [['c_bt_splash_source', 'L', [[0.5, 0.65], [0.51, 0.4]], 'clip', 'Source video: Atlas']] },
   { cap: 'First to third person', res: 'g_citycar_result', len: 124 / 24,
     refs: [['g_citycar_source', 'L', [[0.5, 0.62], [0.62, 0.38]], 'clip']] },
   { cap: 'Motion transfer & recomposition', res: 'g_trio_result', len: 4.5,
@@ -6206,13 +6208,14 @@ function initCover() {
   const show = i => {
     k = i; const ex = COVER.ex[i];
     cards.forEach(c => c.el.remove());
-    cards = ex.refs.map(([id, side, at, clip], j) => {
+    cards = ex.refs.map(([id, side, at, clip, credit], j) => {
       const el = make('figure', `ovc-card ${side}${clip ? ' clip' : ''}`), col = COL[j % COL.length];
       el.style.cssText = `--c: ${col}; --d: ${(j * 0.07).toFixed(2)}s`;
       const md = clip ? make('video', '', { muted: true, loop: true, autoplay: !still, playsInline: true, preload: 'none', poster: `assets/demo/${id}.jpg`, ...(started ? { src: `assets/demo/${id}.mp4` } : {}) })
         : make('img', '', { src: `assets/demo/${id}.jpg`, alt: '', decoding: 'async' });
       if (clip) { md.setAttribute('muted', ''); md.dataset.src = `assets/demo/${id}.mp4`; }
       el.append(md);
+      if (credit) el.append(make('figcaption', 'ovc-src', { textContent: credit }));
       lay.append(el);
       const d = (typeof DEMO_DIMS !== 'undefined' && DEMO_DIMS[id]) || [4, 3];
       return { el, side, at, col, j, ar: cl(d[0] / d[1], 0.45, 3), fresh: true };
