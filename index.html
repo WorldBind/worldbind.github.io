@@ -236,6 +236,8 @@ details.spec > summary span.idea { color: #2b3d57; min-width: 0; }
 .mv-figure .cb-tl { margin-top: 12px; }
 .mv-figure .tl-time { display: none; }   
 .mv-media > .ov-play { background: rgba(7, 6, 12, 0.05); } .mv-media > .ov-play:hover { background: rgba(7, 6, 12, 0.02); }   
+.mv-fold:not([open]):has(+ .mv-fold) { margin-bottom: 10px; }
+img.mv-video { object-fit: cover; }
 
 .ov-play { position: absolute; inset: 0; display: grid; place-items: end center; padding: 0 0 14%;   
    border: 0; border-radius: var(--radius); background: rgba(7, 6, 12, 0.18); cursor: pointer; transition: background-color 0.2s, opacity 0.3s, visibility 0.3s; }
@@ -2208,8 +2210,17 @@ document.documentElement.classList.add('ov-dark');
 <p>Existing models either solve one 4D task at a time or follow references without precise 4D control. <b><span class="method">WorldBind</span> links each surface to its reference and its 3D motion, so one model covers every task.</b></p>
 </div>
 
+<details class="sec-more mv-fold">
+<summary><span class="sm-label"><b class="when-closed">Watch the full explainer</b><b class="when-open">Hide the full explainer</b></span><span class="sm-list"><span>WorldBind explained</span><span>14:31 · YouTube</span></span></summary>
+<figure class="mv-figure">
+<div class="mv-media" data-yt="6n6h5Oid6jU">
+<img alt="WorldBind explained: controlling camera, motion and time" class="mv-video" height="720" loading="lazy" src="assets/video/worldbind_explainer_poster.jpg" width="1280"/>
+<button aria-label="Play the full explainer video (14 min 31 s, YouTube)" class="ov-play" type="button"><span><i aria-hidden="true"></i>Play the explainer<small>14:31</small></span></button>
+</div>
+</figure>
+</details>
 <details class="sec-more mv-fold"> 
-<summary><span class="sm-label"><b class="when-closed">Watch the video</b><b class="when-open">Hide the video</b></span><span class="sm-list"><span>Motivation video</span><span>1:51 · narrated</span></span></summary>
+<summary><span class="sm-label"><b class="when-closed">Watch the motivation video</b><b class="when-open">Hide the motivation video</b></span><span class="sm-list"><span>Motivation video</span><span>1:51 · narrated</span></span></summary>
 <figure class="mv-figure" data-tl="motivation">
 <div class="mv-media">
 <video class="mv-video" height="1080" playsinline="" poster="assets/video/worldbind_motivation_poster.jpg" preload="metadata" title="Click to pause or play" width="1920">
@@ -6121,7 +6132,7 @@ function initPlayCover(box, v, controls) {
 
 
 function initExplainerVideos() {
-  $$('.mv-figure').forEach(P => {
+  $$('.mv-figure[data-tl]').forEach(P => {
     const box = $('.mv-media', P), v = $('video', box);
     initPlayCover(box, v, false);
     const toggle = () => { if (v.paused) { box.classList.add('played'); v.play().catch(() => {}); } else v.pause(); };
@@ -6130,6 +6141,21 @@ function initExplainerVideos() {
     initComboTimeline(P);
     new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { v.preload = 'auto'; ob.disconnect(); } }, { rootMargin: '1500px 0px' }).observe(P);
   });
+}
+
+
+function initYouTube() {
+  const pause = f => f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+  $$('.mv-media[data-yt]').forEach(box => {
+    const img = $('img', box);
+    $('.ov-play', box).onclick = () => {
+      $$('video').forEach(v => v.muted || v.pause());
+      box.classList.add('played');
+      img.outerHTML = `<iframe class="mv-video" src="https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&enablejsapi=1" title="${img.alt}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    };
+    new IntersectionObserver(([e]) => { const f = $('iframe', box); if (f && !e.isIntersecting) pause(f); }, { threshold: 0.2 }).observe(box);
+  });
+  document.addEventListener('play', e => { if (!e.target.muted) $$('.mv-media iframe').forEach(pause); }, true);
 }
 
 
@@ -6466,6 +6492,7 @@ fitTitle();
 initOverview();
 initSky();
 initExplainerVideos();
+initYouTube();
 initAgentDemo();
 initPhysOverlays();
 let fitTimer;
