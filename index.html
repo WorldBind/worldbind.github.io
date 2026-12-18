@@ -8,6 +8,60 @@
 <meta content="index, follow" name="robots"/>
 <meta content="WorldBind is a single video model for 4D composition: paired RGB and XYZ inputs make the correspondence between guidance videos and reference images explicit, trained on monocular videos alone." name="description"/>
 <link href="https://worldbind.github.io/" rel="canonical"/>
+<!-- Machine-readable metadata for search engines, Google Scholar and research agents (not displayed). -->
+<meta content="4D composition, video generation, controllable video generation, video diffusion model, explicit correspondence, RGB-XYZ conditioning, world-coordinate encoding, cross-time reprojection, camera retargeting, video motion editing, motion control, multi-reference composition, reference-to-video, long-horizon video generation, monocular video training, LLM agent, Blender, 4D scene authoring" name="keywords"/>
+<meta content="WorldBind: Explicit Correspondence Makes 4D Composition Easy" name="citation_title"/>
+<meta content="Jiahan Zhang" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Shaoteng Liu" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Tianyu Wang" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Chongjian Ge" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Soo Ye Kim" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Yijun Li" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Yuqian Zhou" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Zhifei Zhang" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Haodong Li" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Zhe Lin" name="citation_author"/>
+<meta content="Adobe" name="citation_author_institution"/>
+<meta content="Anand Bhattad" name="citation_author"/>
+<meta content="Johns Hopkins University" name="citation_author_institution"/>
+<meta content="2026/12/07" name="citation_publication_date"/>
+<meta content="2026/12/07" name="citation_online_date"/>
+<meta content="2612.11686" name="citation_arxiv_id"/>
+<meta content="10.48550/arXiv.2612.11686" name="citation_doi"/>
+<meta content="arXiv" name="citation_publisher"/>
+<meta content="https://arxiv.org/abs/2612.11686" name="citation_abstract_html_url"/>
+<meta content="https://arxiv.org/pdf/2612.11686" name="citation_pdf_url"/>
+<meta content="en" name="citation_language"/>
+<meta content="4D composition; video generation; controllable video generation; video diffusion model; explicit correspondence; RGB-XYZ conditioning; world-coordinate encoding; cross-time reprojection; camera retargeting; video motion editing; motion control; multi-reference composition; reference-to-video; long-horizon video generation; monocular video training; LLM agent; Blender; 4D scene authoring" name="citation_keywords"/>
+<meta content="article" property="og:type"/>
+<meta content="WorldBind" property="og:site_name"/>
+<meta content="WorldBind: Explicit Correspondence Makes 4D Composition Easy" property="og:title"/>
+<meta content="WorldBind is a single video model for 4D composition: paired RGB and XYZ inputs make the correspondence between guidance videos and reference images explicit, trained on monocular videos alone." property="og:description"/>
+<meta content="https://worldbind.github.io/" property="og:url"/>
+<meta content="https://worldbind.github.io/assets/video/worldbind_explainer_poster.jpg" property="og:image"/>
+<meta content="1280" property="og:image:width"/>
+<meta content="720" property="og:image:height"/>
+<meta content="WorldBind: control the shot" property="og:image:alt"/>
+<meta content="2026-12-07" property="article:published_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="WorldBind: Explicit Correspondence Makes 4D Composition Easy" name="twitter:title"/>
+<meta content="WorldBind is a single video model for 4D composition: paired RGB and XYZ inputs make the correspondence between guidance videos and reference images explicit, trained on monocular videos alone." name="twitter:description"/>
+<meta content="https://worldbind.github.io/assets/video/worldbind_explainer_poster.jpg" name="twitter:image"/>
+<link href="https://arxiv.org/abs/2612.11686" rel="alternate" title="arXiv record" type="text/html"/>
+<link href="assets/paper/paper_with_supplement.pdf" rel="alternate" title="Paper with supplementary material (PDF)" type="application/pdf"/>
+<link href="citation.bib" rel="alternate" title="BibTeX" type="application/x-bibtex"/>
+<link href="llms.txt" rel="alternate" title="Summary for language-model agents" type="text/plain"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://worldbind.github.io/#paper","headline":"WorldBind: Explicit Correspondence Makes 4D Composition Easy","name":"WorldBind: Explicit Correspondence Makes 4D Composition Easy","alternateName":"WorldBind","abstract":"4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles to match each region of a guidance video to the correct reference. Building on this observation, we introduce WorldBind, a single model for 4D composition that makes this correspondence explicit. Paired RGB and XYZ inputs make this correspondence explicit: RGB provides appearance, while shared world coordinates encoded as colors link guidance videos to reference images. We train the model on monocular videos alone with cross-time reprojection, which renders each guidance frame from content observed at other frames. This removes the copying shortcut and needs no authored controls or paired editing data. At inference, an LLM agent helps users author the 4D scene in Blender. One model performs six tasks, surpasses specialized methods on camera retargeting and motion editing, and outperforms standard fine-tuning with fewer training iterations.","description":"WorldBind is a single video model for 4D composition: paired RGB and XYZ inputs make the correspondence between guidance videos and reference images explicit, trained on monocular videos alone.","author":[{"@type":"Person","name":"Jiahan Zhang","url":"https://me.jiahanzhang.top/","affiliation":[{"@type":"CollegeOrUniversity","name":"Johns Hopkins University","url":"https://www.jhu.edu/"},{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Shaoteng Liu","url":"https://www.shaotengliu.com/","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Tianyu Wang","url":"https://stevewongv.github.io/","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Chongjian Ge","url":"https://chongjiange.github.io/","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Soo Ye Kim","url":"https://sites.google.com/view/sooyekim","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Yijun Li","url":"https://yijunmaverick.github.io/","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Yuqian Zhou","url":"https://yzhouas.github.io/","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Zhifei Zhang","url":"https://zzutk.github.io/","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Haodong Li","url":"https://haodong2000.github.io/","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Zhe Lin","url":"https://sites.google.com/site/zhelin625/home","affiliation":[{"@type":"Organization","name":"Adobe","url":"https://www.adobe.com/"}]},{"@type":"Person","name":"Anand Bhattad","url":"https://anandbhattad.github.io/","affiliation":[{"@type":"CollegeOrUniversity","name":"Johns Hopkins University","url":"https://www.jhu.edu/"}]}],"datePublished":"2026-12-07","inLanguage":"en","keywords":["4D composition","video generation","controllable video generation","video diffusion model","explicit correspondence","RGB-XYZ conditioning","world-coordinate encoding","cross-time reprojection","camera retargeting","video motion editing","motion control","multi-reference composition","reference-to-video","long-horizon video generation","monocular video training","LLM agent","Blender","4D scene authoring"],"about":["4D composition","controllable video generation","computer vision"],"genre":"Computer Vision and Pattern Recognition (cs.CV)","identifier":[{"@type":"PropertyValue","propertyID":"arXiv","value":"2612.11686"},{"@type":"PropertyValue","propertyID":"DOI","value":"10.48550/arXiv.2612.11686"}],"url":"https://arxiv.org/abs/2612.11686","sameAs":["https://arxiv.org/abs/2612.11686","https://doi.org/10.48550/arXiv.2612.11686"],"mainEntityOfPage":"https://worldbind.github.io/","image":"https://worldbind.github.io/assets/video/worldbind_explainer_poster.jpg","publisher":{"@type":"Organization","name":"arXiv","url":"https://arxiv.org/"},"encoding":[{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://arxiv.org/pdf/2612.11686"},{"@type":"MediaObject","encodingFormat":"application/pdf","name":"Paper with supplementary material","contentUrl":"https://worldbind.github.io/assets/paper/paper_with_supplement.pdf"}],"subjectOf":{"@type":"WebPage","name":"WorldBind explained (14:31 video)","url":"https://youtu.be/6n6h5Oid6jU"}},{"@type":"WebSite","@id":"https://worldbind.github.io/#website","url":"https://worldbind.github.io/","name":"WorldBind","description":"Project page for WorldBind: Explicit Correspondence Makes 4D Composition Easy","inLanguage":"en","about":{"@id":"https://worldbind.github.io/#paper"}}]}</script>
 <title>WorldBind: Explicit Correspondence Makes 4D Composition Easy</title>
 <style>
 
