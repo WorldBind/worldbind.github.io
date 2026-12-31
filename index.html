@@ -1059,11 +1059,16 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .ex-stage { grid-area: stage; min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card-solid); padding: clamp(12px, 1.5vw, 18px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); }
 .ex-panel { animation: ex-in 0.35s ease-out; }
 @keyframes ex-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.ex-head { margin-bottom: 12px; }
 .ex-say { margin: 0; font: 500 var(--fs-h4)/1.4 var(--serif); color: var(--ink); }
-.ex-nav { flex: none; display: flex; align-items: center; gap: 6px; font: 600 var(--fs-sm)/1 var(--mono); color: var(--muted); }
-.ex-nav button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card-solid); font-size: 16px; line-height: 1; color: var(--ink-2); }
-.ex-nav button:hover { border-color: var(--accent); color: var(--accent); }
+.ex-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 8px; }
+.ex-progress-count { font: 800 var(--fs-xs)/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); }
+.ex-progress .sc-marks { flex: 0 1 auto; flex-wrap: wrap; gap: 0; }
+.ex-step { display: grid; place-items: center; width: 24px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; }
+.ex-step .sc-mark:not(.now), .ex-rail-marks .sc-mark:not(.now) { border-color: var(--muted); }
+.ex-step:hover, .ex-step:focus-visible { background: var(--accent-soft); }
+.ex-step:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ex-rail-marks { display: none; }
 .ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); grid-template-areas: "in res" "ctl res"; gap: 12px 14px; }
 .ex-in { grid-area: in; } .ex-ctl { grid-area: ctl; } .ex-res { grid-area: res; }
 .ex-cell { display: flex; flex-direction: column; min-width: 0; margin: 0; }
@@ -1087,7 +1092,6 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
   .ex-grid { grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr); grid-template-areas: "res res" "in ctl"; }   
   .rv-hint { display: none; }   
   .ex-res .ex-media { aspect-ratio: 16 / 9; }
-  .ex-head { flex-direction: column; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .ex-panel { animation: none; } }
 
@@ -1135,7 +1139,7 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .cb-tasks span { white-space: nowrap; }
 .cb-tasks i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--c); vertical-align: 0.02em; }
 .cb-ex-tasks { margin: 0 !important; font-size: var(--fs-xs) !important; color: var(--muted) !important; }   
-.cb-head { align-items: center; margin-bottom: 10px; }
+.cb-head { margin-bottom: 10px; }
 .combo-set .task-head h3.sub .no::before { background: var(--c); }
 .cb-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-areas: "in res" "ctl res"; grid-template-rows: auto 1fr; gap: 12px 14px; align-items: start; }
 .cb-grid.row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); grid-template-areas: "in in" "ctl res"; grid-template-rows: auto auto; }
@@ -1290,6 +1294,18 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
     transform: rotate(45deg);
     pointer-events: none;
   }
+  .carousel .task-side:not(:hover, :has(:focus-visible)) > .ex-rail-marks {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    display: flex;
+    width: calc(var(--example-rail) - 2px);
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    opacity: 1;
+  }
+  .ex-rail-marks .sc-mark.now { width: 8px; height: 16px; }
   .carousel .task-side:is(:hover, :has(:focus-visible)) { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14); }
 }
 @media (max-width: 700px) {
@@ -4749,14 +4765,14 @@ function initTaskGallery() {
     <article class="tabset task" id="task-${t.id}" data-auto="14" data-unit="example" aria-labelledby="task-${t.id}-h">
       <div class="task-side"><header class="task-head"><h3 class="sub" id="task-${t.id}-h"><span class="no">1.${ti + 1}</span><span class="t">${esc(t.title)}</span></h3><p class="cap about"><span class="term" tabindex="0" data-tip="${esc(t.text)}">About this task</span></p></header>
       <div class="tabbar ex-list" aria-label="Examples">${t.ex.map(e => `<button data-tab="${e.id}">${thumb(e)}<span><small>${esc(e.kind)}</small>${esc(e.name)}</span></button>`).join('')}</div></div>
-      <div class="ex-stage">${t.ex.map((e, i) => `
+      <div class="ex-stage">${t.ex.map(e => `
         <div class="ex-panel" data-panel="${e.id}">
-          <div class="ex-head"><p class="ex-say"><span class="ex-user" title="User instruction"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.2c.6-4.4 4-6.9 8.2-6.9s7.6 2.5 8.2 6.9z"/></svg><span class="sr">User:</span></span><span>“${esc(e.say)}”</span></p><div class="ex-nav"><button class="ex-prev" aria-label="Previous example">‹</button><span>${i + 1} / ${t.ex.length}</span><button class="ex-next" aria-label="Next example">›</button></div></div>
+          <div class="ex-head"><p class="ex-say"><span class="ex-user" title="User instruction"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.2c.6-4.4 4-6.9 8.2-6.9s7.6 2.5 8.2 6.9z"/></svg><span class="sr">User:</span></span><span>“${esc(e.say)}”</span></p></div>
           <div class="ex-grid">${cell('in', e.in)}${cell('ctl', e.ctl)}${cell('res', e.res)}</div>
           ${[e.in, e.res].some(c => c.v) ? '<div class="ex-bar"><button class="ex-play on" aria-label="Pause">' + PLAY_ICON + '</button><input class="ex-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the example"><span class="ex-time">0.0 / 0.0 s</span></div>' : ''}
         </div>`).join('')}</div>
     </article>`).join('');
-  $$('.task', host).forEach(initExampleList);
+  TASK_GALLERY.forEach(t => initExampleList($(`#task-${t.id}`, host), t.ex));
   $$('.ex-just', host).forEach(el => { new ResizeObserver(() => layoutJust(el)).observe(el.parentElement); el.closest('[data-panel]').addEventListener('panelshow', () => layoutJust(el)); layoutJust(el); });
   TASK_GALLERY.forEach(t => t.ex.forEach((e, i) => initExample($(`#task-${t.id} [data-panel="${e.id}"]`, host), e, t.ex[(i + 1) % t.ex.length])));
 }
@@ -4822,23 +4838,37 @@ function initComboGallery() {
     <article class="tabset task combo-set" id="combo-${t.id}" data-auto="14" data-unit="example" aria-labelledby="combo-${t.id}-h" style="--c: ${dot(t.tasks)}">
       <div class="task-side"><header class="task-head"><h3 class="sub" id="combo-${t.id}-h"><span class="no">2.${ti + 1}</span><span class="t">${esc(t.title)}</span></h3><p class="cb-tasks">${t.tasks.length === 2 ? dots(t.tasks).replace('</span><span>', '</span> + <span>') : `${dots(t.tasks.slice(0, 1))} + ${orList(t.tasks.slice(1).map(k => dots([k])))}`}</p><p class="cap about"><span class="term" tabindex="0" data-tip="${esc(t.text)}">About this combination</span></p></header>
       <div class="tabbar ex-list" aria-label="Examples">${t.ex.map(e => `<button data-tab="${e.id}"><img src="${dp(e.thumb)}" alt="" loading="lazy"><span><small>${esc(e.kind)}</small>${esc(e.name)}</span></button>`).join('')}</div></div>
-      <div class="ex-stage">${t.ex.map((e, i) => `
+      <div class="ex-stage">${t.ex.map(e => `
         <div class="ex-panel cb-panel" data-panel="${e.id}" data-tl="${e.id}">
-          <div class="ex-head cb-head">${e.combo ? `<p class="cb-tasks cb-ex-tasks">${e.combo.map(k => dots([k])).join(' + ')}</p>` : '<span></span>'}<div class="ex-nav"><button class="ex-prev" aria-label="Previous example">‹</button><span>${i + 1} / ${t.ex.length}</span><button class="ex-next" aria-label="Next example">›</button></div></div>
+          ${e.combo ? `<div class="ex-head cb-head"><p class="cb-tasks cb-ex-tasks">${e.combo.map(k => dots([k])).join(' + ')}</p></div>` : ''}
           ${e.pairs ? pairGrid(e) : `<div class="cb-grid${e.row ? ' row' : ''}${e.ctl ? ' has-ctl' : ''}">${cell(`cb-in${e.srcFrame || t.frame ? ' cb-frame' : ''}`, e.in, e.in.label)}${e.ctl ? cell('cb-ctl', e.ctl, 'Control', e.ctl.label) : ''}<div class="cb-res${e.stack ? ' stack' : ''}" style="--n: ${Math.min(2, e.res.length)}">${e.res.map((c, k) => cell('', c, e.res.length > 1 ? `Result ${k + 1}` : 'Result')).join('')}${e.arrow ? ARROW : ''}</div></div>`}
           <div class="cb-tl"></div>
         </div>`).join('')}</div>
     </article>`).join('');
-  $$('.combo-set', host).forEach(initExampleList);
+  COMBO_GALLERY.forEach(t => initExampleList($(`#combo-${t.id}`, host), t.ex));
   COMBO_GALLERY.forEach(t => t.ex.forEach(e => initComboExample($(`#combo-${t.id} [data-panel="${e.id}"]`, host), e)));
 }
 
 
-function initExampleList(set) {
-  const tabs = $$('[data-tab]', set), at = () => tabs.findIndex(b => b.getAttribute('aria-selected') === 'true'), list = $('.ex-list', set);
-  $$('.ex-prev, .ex-next', set).forEach(b => b.onclick = () => tabs[(at() + (b.classList.contains('ex-next') ? 1 : tabs.length - 1)) % tabs.length].click());
+function initExampleList(set, examples) {
+  const list = $('.ex-list', set), tabs = $$('[data-tab]', list), head = $('.task-head', set);
+  const dot = '<span class="sc-mark" aria-hidden="true"></span>';
+  const steps = examples.map((e, i) => `<button class="ex-step" type="button" aria-label="Example ${i + 1}: ${esc(e.name)}" title="${esc(e.name)}">${dot}</button>`).join('');
+  head.insertAdjacentHTML('beforeend', `<div class="ex-progress"><small class="ex-progress-count"></small><div class="sc-marks" role="group" aria-label="Choose an example">${steps}</div></div>`);
+  list.insertAdjacentHTML('afterend', `<span class="ex-rail-marks" aria-hidden="true">${dot.repeat(examples.length)}</span>`);
+  const count = $('.ex-progress-count', head), buttons = $$('.ex-step', head), railDots = $$('.ex-rail-marks .sc-mark', set);
+  buttons.forEach((button, i) => button.onclick = () => tabs[i].click());
   new MutationObserver(() => {
-    const b = tabs[at()]; if (!b) return;
+    const index = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+    if (index < 0) return;
+    count.textContent = `Example ${index + 1} of ${tabs.length}`;
+    buttons.forEach((button, i) => {
+      const current = i === index;
+      button.setAttribute('aria-current', current);
+      button.firstElementChild.classList.toggle('now', current);
+      railDots[i].classList.toggle('now', current);
+    });
+    const b = tabs[index];
     const r = b.getBoundingClientRect(), l = list.getBoundingClientRect();
     if (r.top < l.top) list.scrollTop += r.top - l.top - 8; else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom + 8;
     if (r.left < l.left) list.scrollLeft += r.left - l.left - 8; else if (r.right > l.right) list.scrollLeft += r.right - l.right + 8;
@@ -5104,9 +5134,9 @@ function initResultsGallery() {
     <article class="tabset task rs-set" id="results-${t.id}" data-auto="14" data-unit="example" aria-labelledby="results-${t.id}-h" style="--c: var(${TASK_DOT[t.task]})">
       <div class="task-side"><header class="task-head"><h3 class="sub" id="results-${t.id}-h"><span class="no">3.${ti + 1}</span><span class="t">${esc(t.title)}</span></h3><p class="cap about"><span class="term" tabindex="0" data-tip="${esc(t.text)}">About this comparison</span></p></header>
       <div class="tabbar ex-list" aria-label="Examples">${t.ex.map(e => `<button data-tab="${e.id}"><img src="${dp(e.ours)}" alt="" loading="lazy"><span><small>${esc(e.kind)}</small>${esc(e.name)}</span></button>`).join('')}</div></div>
-      <div class="ex-stage">${t.ex.map((e, i) => { const ms = t.methods.filter(k => k in e.res); return `
+      <div class="ex-stage">${t.ex.map(e => { const ms = t.methods.filter(k => k in e.res); return `
         <div class="ex-panel rs-panel" data-panel="${e.id}">
-          <div class="ex-head"><p class="ex-say">${USER_ICON}<span>“${esc(e.say)}”</span></p><div class="ex-nav"><button class="ex-prev" aria-label="Previous example">‹</button><span>${i + 1} / ${t.ex.length}</span><button class="ex-next" aria-label="Next example">›</button></div></div>
+          <div class="ex-head"><p class="ex-say">${USER_ICON}<span>“${esc(e.say)}”</span></p></div>
           <div class="rs-methods" role="group" aria-label="Compared methods"><span>Compare with</span>${ms.map(k => `<button type="button" class="rs-chip" data-m="${k}" aria-pressed="false">${esc(METHODS[k])}</button>`).join('')}${e.err ? '<button type="button" class="rs-errbtn" aria-pressed="false" title="Pause on the error frames and mark the other methods’ errors"><i aria-hidden="true"></i><span>Show errors</span></button>' : ''}</div>
           <div class="rs-grid${t.four ? ' four' : ''}">${e.in.map(input).join('')}${tile('ex-res rs-ours', '', '<b><span class="method">WorldBind</span> · ours</b>', vtag(e.ours, 'Ours'))}${ms.map(k => result(k, e.res[k])).join('')}</div>
           ${bar}
@@ -5141,7 +5171,7 @@ function initResultsGallery() {
     });
     apply();
     set._methods = ons;
-    initExampleList(set);
+    initExampleList(set, t.ex);
     t.ex.forEach(e => initExample($(`[data-panel="${e.id}"]`, set), e));
   });
 }
