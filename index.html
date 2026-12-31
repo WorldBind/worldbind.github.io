@@ -3113,11 +3113,11 @@ const RESULTS_GALLERY = [
   { id: 'long', title: 'Long-Horizon Generation', task: 'long', text: 'Clip after clip on one 4D scene, compared on the same 30-second PROWBench long-video scenes; the other models follow the benchmark’s colored proxy boxes.',
     methods: ['seedance25', 'h3', 'lynn', 'cwm', 'c2r'], on: ['seedance25', 'h3', 'lynn'],
     ex: [
-      { id: 'lh', name: 'Park walk', kind: 'Park revisit · 30 s', say: 'First-person view: walk past a girl and a man, then turn back.',
+      { id: 'lh', name: 'Park walk', kind: 'Park revisit', say: 'First-person view: walk past a girl and a man, then turn back.',
         in: [{ label: 'Benchmark proxy', v: 'r_lh_obb' }, { label: 'Reference', img: ['c_lh_pic1'] }], ours: 'c_lh_result', res: { seedance25: 'r_lh_seedance25', h3: 'r_lh_h3', lynn: 'r_lh_lynn', cwm: 'r_lh_cwm', c2r: 'r_lh_c2r' } },
-      { id: 'warehouse', name: 'Warehouse drill', kind: 'Warehouse combat · 30 s', say: 'Follow me over the shoulder through the drill: we trade shots, the other two run for cover, then I step out and face them again.',
+      { id: 'warehouse', name: 'Warehouse drill', kind: 'Warehouse combat', say: 'Follow me over the shoulder through the drill: we trade shots, the other two run for cover, then I step out and face them again.',
         in: [{ label: 'Benchmark proxy', v: 'r_warehouse_obb' }, { label: 'Reference', img: ['c_wh_pic1'] }], ours: 'c_wh_result', res: { seedance25: 'r_warehouse_seedance25', h3: 'r_warehouse_h3', lynn: 'r_warehouse_lynn', cwm: 'r_warehouse_cwm', c2r: 'r_warehouse_c2r' } },
-      { id: 'hallway', name: 'Hallway walk', kind: 'Home camera motion · 30 s', say: 'Follow the woman in overalls down the hallway to the kitchen; circle around her as she walks, then settle behind her.',
+      { id: 'hallway', name: 'Hallway walk', kind: 'Home camera motion', say: 'Follow the woman in overalls down the hallway to the kitchen; circle around her as she walks, then settle behind her.',
         in: [{ label: 'Benchmark proxy', v: 'r_hallway_obb' }, { label: 'References', img: ['c_hw_pic1', 'c_hw_pic2'] }], ours: 'c_hw_result', res: { seedance25: 'r_hallway_seedance25', h3: 'r_hallway_h3', lynn: 'r_hallway_lynn', cwm: 'r_hallway_cwm', c2r: 'r_hallway_c2r' } },
     ] },
 ];
