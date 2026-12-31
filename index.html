@@ -1269,12 +1269,25 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
     width: calc(var(--example-rail) - 2px);
     display: flex;
     align-items: center;
-    padding-inline: 14px;
+    padding-inline: 30px 14px;
     border-radius: inherit;
     background: var(--paper);
     color: var(--ink-2);
     font: 700 var(--fs-xs)/1 var(--sans);
     writing-mode: vertical-rl;
+    pointer-events: none;
+  }
+  .carousel .task-side:not(:hover, :has(:focus-visible))::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: calc((var(--example-rail) - 10px) / 2);
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    border: solid var(--accent-ink);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
     pointer-events: none;
   }
   .carousel .task-side:is(:hover, :has(:focus-visible)) { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14); }
