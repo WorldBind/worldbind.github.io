@@ -115,6 +115,10 @@
 @media (min-width: 1200px) { main, .site-footer, .draft-sec { margin-left: 68px; width: calc(100% - 68px); } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  html.scrollbar-idle { scrollbar-color: transparent transparent; }
+  html.scrollbar-idle > body { scrollbar-color: auto; }
+}
 body { margin: 0; background: var(--paper); color: var(--ink); font: var(--fs-body)/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--paper); }   
 a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -6058,6 +6062,19 @@ function initChecklist() {
 }
 
 
+function initPageScrollbar() {
+  const root = document.documentElement;
+  let timer;
+  const show = () => {
+    root.classList.remove('scrollbar-idle');
+    clearTimeout(timer);
+    timer = setTimeout(() => root.classList.add('scrollbar-idle'), 1500);
+  };
+  addEventListener('pointermove', show, { capture: true, passive: true });
+  addEventListener('scroll', show, { passive: true });
+  show();
+}
+
 function initHeader() {
   const h = $('#site-header');
   if (!h) return;
@@ -6142,6 +6159,7 @@ initXct();
 initAnatomy();
 initTwoStage();
 
+initPageScrollbar();
 initHeader();
 initRail();
 initHoverCards();
