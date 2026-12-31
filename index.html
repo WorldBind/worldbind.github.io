@@ -116,8 +116,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  html { scrollbar-color: var(--muted) rgba(110, 110, 115, 0.06); }
   html.scrollbar-idle { scrollbar-color: transparent transparent; }
-  html.scrollbar-idle > body { scrollbar-color: auto; }
+  html > body { scrollbar-color: auto; }
 }
 body { margin: 0; background: var(--paper); color: var(--ink); font: var(--fs-body)/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--paper); }   
@@ -1238,12 +1239,21 @@ details.sec-more > h3.sub:first-of-type { margin-top: 30px; }
 .results-gallery .cr-tab { max-width: 100%; gap: 6px; padding-inline: 10px; white-space: normal; text-align: left; }
 .results-gallery .cr-tab span { max-width: none; }
 @media (max-width: 1199px) { .carousel .tabbar.ex-list button { grid-template-columns: 84px minmax(0, 1fr); } .carousel .ex-list img, .carousel .ex-ph { width: 84px; } }
-@media (max-width: 900px) {
-  .carousel .task.cr-slide { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "list"; align-content: start; }
-  .task-side { display: contents; }
-  .task-side .tabbar.ex-list { flex: none; padding-right: 0; }
+.ex-picker { display: none; }
+@media (max-width: 1600px) {
+  .carousel .task.cr-slide { align-content: start; }
+  .carousel .task-side { display: contents; }
   .carousel .task-head { padding: 6px 4px 12px; }
   .carousel .ex-stage { padding: 0; }
+}
+@media (900px < width <= 1600px) {
+  .carousel .task.cr-slide { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head picker" "stage stage"; }
+  .carousel .task-side .ex-list { display: none; }
+  .carousel .ex-picker { grid-area: picker; display: block; align-self: start; width: min(22vw, 250px); padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card-solid); color: var(--ink-2); font: 600 var(--fs-sm)/1.3 var(--sans); }
+}
+@media (max-width: 900px) {
+  .carousel .task.cr-slide { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "list"; }
+  .carousel .task-side .tabbar.ex-list { flex: none; padding-right: 0; }
 }
 @media (max-width: 700px) {
   .cr-nav { width: calc(100% - 28px); gap: 6px; }
@@ -4709,7 +4719,7 @@ function initTaskGallery() {
           ${[e.in, e.res].some(c => c.v) ? '<div class="ex-bar"><button class="ex-play on" aria-label="Pause">' + PLAY_ICON + '</button><input class="ex-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the example"><span class="ex-time">0.0 / 0.0 s</span></div>' : ''}
         </div>`).join('')}</div>
     </article>`).join('');
-  $$('.task', host).forEach(initExampleList);
+  TASK_GALLERY.forEach(t => initExampleList($(`#task-${t.id}`, host), t.ex));
   $$('.ex-just', host).forEach(el => { new ResizeObserver(() => layoutJust(el)).observe(el.parentElement); el.closest('[data-panel]').addEventListener('panelshow', () => layoutJust(el)); layoutJust(el); });
   TASK_GALLERY.forEach(t => t.ex.forEach((e, i) => initExample($(`#task-${t.id} [data-panel="${e.id}"]`, host), e, t.ex[(i + 1) % t.ex.length])));
 }
@@ -4782,16 +4792,24 @@ function initComboGallery() {
           <div class="cb-tl"></div>
         </div>`).join('')}</div>
     </article>`).join('');
-  $$('.combo-set', host).forEach(initExampleList);
+  COMBO_GALLERY.forEach(t => initExampleList($(`#combo-${t.id}`, host), t.ex));
   COMBO_GALLERY.forEach(t => t.ex.forEach(e => initComboExample($(`#combo-${t.id} [data-panel="${e.id}"]`, host), e)));
 }
 
 
-function initExampleList(set) {
+function initExampleList(set, examples) {
   const tabs = $$('[data-tab]', set), at = () => tabs.findIndex(b => b.getAttribute('aria-selected') === 'true'), list = $('.ex-list', set);
+  const picker = document.createElement('select');
+  picker.className = 'ex-picker';
+  picker.setAttribute('aria-label', 'Choose an example');
+  picker.replaceChildren(...examples.map(e => new Option(e.name, e.id)));
+  picker.addEventListener('change', () => tabs[picker.selectedIndex].click());
+  list.before(picker);
   $$('.ex-prev, .ex-next', set).forEach(b => b.onclick = () => tabs[(at() + (b.classList.contains('ex-next') ? 1 : tabs.length - 1)) % tabs.length].click());
   new MutationObserver(() => {
     const b = tabs[at()]; if (!b) return;
+    picker.value = b.dataset.tab;
+    if (!list.getClientRects().length) return;
     const r = b.getBoundingClientRect(), l = list.getBoundingClientRect();
     if (r.top < l.top) list.scrollTop += r.top - l.top - 8; else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom + 8;
     if (r.left < l.left) list.scrollLeft += r.left - l.left - 8; else if (r.right > l.right) list.scrollLeft += r.right - l.right + 8;
@@ -5094,7 +5112,7 @@ function initResultsGallery() {
     });
     apply();
     set._methods = ons;
-    initExampleList(set);
+    initExampleList(set, t.ex);
     t.ex.forEach(e => initExample($(`[data-panel="${e.id}"]`, set), e));
   });
 }
